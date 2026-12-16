@@ -99,8 +99,13 @@ def eval_task1(path):
     print(f'  bioMAE    = {bioMAE:.4f}')
 
 
+def _format_metric(value, precision=4):
+    return 'N/A' if value is None else f'{value:.{precision}f}'
+
+
 def eval_task2(path):
-    data = json.load(open(path))
+    with open(path) as f:
+        data = json.load(f)
     n = len(data)
     n_sr = 0
     dprop_errs  = {k: [] for k in PROP_TR}
@@ -143,16 +148,19 @@ def eval_task2(path):
                     dir_t += 1
                     if pb == gb: dir_c += 1   # correct iff pred matches expected (= dir matches)
 
-    dpropMAE  = statistics.mean(statistics.mean(v) for v in dprop_errs.values() if v)
-    dalertAcc = statistics.mean(dalert_corr[a]/dalert_tot[a] for a in ALERTS if dalert_tot[a])
+    prop_means = [statistics.mean(v) for v in dprop_errs.values() if v]
+    alert_rates = [dalert_corr[a] / dalert_tot[a] for a in ALERTS if dalert_tot[a]]
+    sr        = 100 * n_sr / n if n else None
+    dpropMAE  = statistics.mean(prop_means) if prop_means else None
+    dalertAcc = statistics.mean(alert_rates) if alert_rates else None
     dbioMAE   = statistics.mean(dbio_errs) if dbio_errs else None
     dirAcc    = dir_c / dir_t if dir_t else None
     print(f'\n=== Task 2 ({path}) n={n} ===')
-    print(f'  SR        = {100*n_sr/n:.1f}')
-    print(f'  ΔpropMAE  = {dpropMAE:.4f}')
-    print(f'  ΔalertAcc = {dalertAcc:.4f}')
-    print(f'  ΔbioMAE   = {dbioMAE:.4f}')
-    print(f'  dirAcc    = {dirAcc:.4f}')
+    print(f'  SR        = {_format_metric(sr, 1)}')
+    print(f'  ΔpropMAE  = {_format_metric(dpropMAE)}')
+    print(f'  ΔalertAcc = {_format_metric(dalertAcc)}')
+    print(f'  ΔbioMAE   = {_format_metric(dbioMAE)}')
+    print(f'  dirAcc    = {_format_metric(dirAcc)}')
 
 
 def filter_to_subset(src_path, our_path, out_path):
