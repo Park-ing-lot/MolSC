@@ -3,7 +3,7 @@
 **MolSC: Leveraging Substituent Contributions to Enhance Fine-grained Molecular Understanding in LLMs**
 
 <p align="left">
-  <a href="https://2026.emnlp.org/"><img src="https://img.shields.io/badge/EMNLP%202026-Main-blue.svg" alt="EMNLP 2026 Main"></a>
+  <a href="https://2026.emnlp.org/"><img src="https://img.shields.io/badge/EMNLP%202026-Main-blue.svg" alt="EMNLP 2026"></a>
   <a href="https://drive.google.com/drive/folders/1pYA3kC6dNbHntTIAn2buA0_hnEKPUzFf?usp=sharing"><img src="https://img.shields.io/badge/Data-Google%20Drive-4285F4.svg" alt="Data"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"></a>
 </p>
