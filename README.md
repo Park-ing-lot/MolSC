@@ -99,6 +99,8 @@ python MolSC-Bench/eval_molsc_bench.py \
 Files whose names contain `task1` are scored with the Task 1 metrics, and all
 others with the Task 2 metrics:
 
+**Note:** To avoid unintended task classification, ensure that parent directory names do not contain `task1` when evaluating Task 2 predictions.
+
 | Task | Metrics |
 | --- | --- |
 | Task 1: Property Profiling | SR (%), propMAE ↓, alertAcc ↑, bioMAE ↓ |
