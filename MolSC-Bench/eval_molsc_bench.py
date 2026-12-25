@@ -96,7 +96,8 @@ def eval_task1(path):
     print(f'  SR        = {100*n_sr/n:.1f}')
     print(f'  propMAE   = {propMAE:.4f}')
     print(f'  alertAcc  = {alertAcc:.4f}')
-    print(f'  bioMAE    = {bioMAE:.4f}')
+    bio_display = f'{bioMAE:.4f}' if bioMAE is not None else 'N/A'
+    print(f'  bioMAE    = {bio_display}')
 
 
 def _format_metric(value, precision=4):
